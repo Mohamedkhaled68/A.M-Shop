@@ -1,0 +1,317 @@
+[
+    {
+        "id": "1",
+        "title": "Premium Cotton T-Shirt",
+        "category": "Fashion",
+        "price": "39.99",
+        "hasSale": true,
+        "salePrice": "29.99",
+        "ratings": 4,
+        "buyCount": 129,
+        "image": "./assets/images/tshirt.jpg"
+    },
+    {
+        "id": "2",
+        "title": "Wireless Bluetooth Headphones",
+        "category": "Electronics",
+        "price": "149.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 356,
+        "image": "./assets/images/headphones.jpg"
+    },
+    {
+        "id": "3",
+        "title": "Stainless Steel Water Bottle",
+        "category": "Home & Kitchen",
+        "price": "24.99",
+        "hasSale": true,
+        "salePrice": "18.99",
+        "ratings": 4,
+        "buyCount": 215,
+        "image": "./assets/images/waterbottle.jpg"
+    },
+    {
+        "id": "4",
+        "title": "Leather Wallet for Men",
+        "category": "Accessories",
+        "price": "59.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 182,
+        "image": "./assets/images/wallet.jpg"
+    },
+    {
+        "id": "5",
+        "title": "Smart Fitness Tracker",
+        "category": "Electronics",
+        "price": "89.99",
+        "hasSale": true,
+        "salePrice": "69.99",
+        "ratings": 4,
+        "buyCount": 278,
+        "image": "./assets/images/fitnesstracker.jpg"
+    },
+    {
+        "id": "6",
+        "title": "Ceramic Coffee Mug Set",
+        "category": "Home & Kitchen",
+        "price": "32.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 94,
+        "image": "./assets/images/mugset.jpg"
+    },
+    {
+        "id": "7",
+        "title": "Slim Fit Denim Jeans",
+        "category": "Fashion",
+        "price": "79.99",
+        "hasSale": true,
+        "salePrice": "59.99",
+        "ratings": 4,
+        "buyCount": 167,
+        "image": "./assets/images/jeans.jpg"
+    },
+    {
+        "id": "8",
+        "title": "Portable Bluetooth Speaker",
+        "category": "Electronics",
+        "price": "119.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 312,
+        "image": "./assets/images/speaker.jpeg"
+    },
+    {
+        "id": "9",
+        "title": "Yoga Mat with Carrying Strap",
+        "category": "Sports & Fitness",
+        "price": "45.99",
+        "hasSale": true,
+        "salePrice": "35.99",
+        "ratings": 4,
+        "buyCount": 143,
+        "image": "./assets/images/yogamat.jpg"
+    },
+    {
+        "id": "10",
+        "title": "Stainless Steel Wristwatch",
+        "category": "Accessories",
+        "price": "199.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 97,
+        "image": "./assets/images/watch.jpg"
+    },
+    {
+        "id": "11",
+        "title": "Scented Soy Candle Set",
+        "category": "Home & Kitchen",
+        "price": "34.99",
+        "hasSale": true,
+        "salePrice": "28.99",
+        "ratings": 4,
+        "buyCount": 76,
+        "image": "./assets/images/candles.jpg"
+    },
+    {
+        "id": "12",
+        "title": "Laptop Backpack with USB Port",
+        "category": "Accessories",
+        "price": "69.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 204,
+        "image": "./assets/images/backpack.jpg"
+    },
+    {
+        "id": "13",
+        "title": "Wireless Charging Pad",
+        "category": "Electronics",
+        "price": "29.99",
+        "hasSale": true,
+        "salePrice": "22.99",
+        "ratings": 4,
+        "buyCount": 189,
+        "image": "./assets/images/chargingpad.jpg"
+    },
+    {
+        "id": "14",
+        "title": "Non-Stick Cookware Set",
+        "category": "Home & Kitchen",
+        "price": "149.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 87,
+        "image": "./assets/images/cookware.jpg"
+    },
+    {
+        "id": "15",
+        "title": "Hooded Sweatshirt",
+        "category": "Fashion",
+        "price": "54.99",
+        "hasSale": true,
+        "salePrice": "42.99",
+        "ratings": 4,
+        "buyCount": 156,
+        "image": "./assets/images/hoodie.jpg"
+    },
+    {
+        "id": "16",
+        "title": "Digital SLR Camera",
+        "category": "Electronics",
+        "price": "699.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 63,
+        "image": "./assets/images/camera.jpg"
+    },
+    {
+        "id": "17",
+        "title": "Essential Oil Diffuser",
+        "category": "Home & Kitchen",
+        "price": "39.99",
+        "hasSale": true,
+        "salePrice": "29.99",
+        "ratings": 4,
+        "buyCount": 127,
+        "image": "./assets/images/diffuser.jpg"
+    },
+    {
+        "id": "18",
+        "title": "Running Shoes",
+        "category": "Sports & Fitness",
+        "price": "129.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 238,
+        "image": "./assets/images/runningshoes.jpg"
+    },
+    {
+        "id": "19",
+        "title": "Designer Sunglasses",
+        "category": "Accessories",
+        "price": "159.99",
+        "hasSale": true,
+        "salePrice": "129.99",
+        "ratings": 4,
+        "buyCount": 93,
+        "image": "./assets/images/sunglasses.jpg"
+    },
+    {
+        "id": "20",
+        "title": "Smart Home Security Camera",
+        "category": "Electronics",
+        "price": "199.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 117,
+        "image": "./assets/images/securitycamera.jpg"
+    },
+    {
+        "id": "21",
+        "title": "Organic Skincare Set",
+        "category": "Beauty",
+        "price": "79.99",
+        "hasSale": true,
+        "salePrice": "64.99",
+        "ratings": 4,
+        "buyCount": 89,
+        "image": "./assets/images/skincare.jpg"
+    },
+    {
+        "id": "22",
+        "title": "Bamboo Cutting Board Set",
+        "category": "Home & Kitchen",
+        "price": "49.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 74,
+        "image": "./assets/images/cuttingboard.jpg"
+    },
+    {
+        "id": "23",
+        "title": "Wool Blend Winter Scarf",
+        "category": "Fashion",
+        "price": "29.99",
+        "hasSale": true,
+        "salePrice": "19.99",
+        "ratings": 4,
+        "buyCount": 67,
+        "image": "./assets/images/scarf.jpg"
+    },
+    {
+        "id": "24",
+        "title": "Adjustable Dumbbell Set",
+        "category": "Sports & Fitness",
+        "price": "249.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 52,
+        "image": "./assets/images/dumbbells.jpg"
+    },
+    {
+        "id": "25",
+        "title": "Noise Cancelling Earbuds",
+        "category": "Electronics",
+        "price": "179.99",
+        "hasSale": true,
+        "salePrice": "149.99",
+        "ratings": 4,
+        "buyCount": 137,
+        "image": "./assets/images/earbuds.jpg"
+    },
+    {
+        "id": "26",
+        "title": "Natural Scented Soap Collection",
+        "category": "Beauty",
+        "price": "24.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 98,
+        "image": "./assets/images/soap.jpg"
+    },
+    {
+        "id": "27",
+        "title": "Lightweight Rain Jacket",
+        "category": "Fashion",
+        "price": "89.99",
+        "hasSale": true,
+        "salePrice": "69.99",
+        "ratings": 4,
+        "buyCount": 71,
+        "image": "./assets/images/rainjacket.jpg"
+    },
+    {
+        "id": "28",
+        "title": "Smart Thermostat",
+        "category": "Electronics",
+        "price": "229.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 62,
+        "image": "./assets/images/thermostat.jpg"
+    },
+    {
+        "id": "29",
+        "title": "Leather Crossbody Bag",
+        "category": "Accessories",
+        "price": "119.99",
+        "hasSale": true,
+        "salePrice": "99.99",
+        "ratings": 4,
+        "buyCount": 83,
+        "image": "./assets/images/handbag.jpg"
+    },
+    {
+        "id": "30",
+        "title": "Cast Iron Dutch Oven",
+        "category": "Home & Kitchen",
+        "price": "89.99",
+        "hasSale": false,
+        "ratings": 4,
+        "buyCount": 108,
+        "image": "./assets/images/dutchoven.jpg"
+    }
+]

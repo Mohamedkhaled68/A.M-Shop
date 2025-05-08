@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Shopping Cart - A.M Shop</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+        />
+        <link rel="stylesheet" href="../styles.css" />
+        <style>
+            .cart-page {
+                background-color: white;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                margin: 30px 0 60px;
+                overflow: hidden;
+            }
+
+            .cart-header {
+                background-color: var(--primary);
+                color: white;
+                padding: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .cart-title {
+                font-size: 1.5rem;
+                margin: 0;
+            }
+
+            .cart-count {
+                background-color: var(--accent);
+                color: white;
+                padding: 5px 10px;
+                border-radius: 20px;
+                font-size: 0.9rem;
+            }
+
+            .cart-content {
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+            }
+
+            .cart-items {
+                flex: 1;
+                padding: 20px;
+            }
+
+            .cart-empty {
+                text-align: center;
+                padding: 50px 20px;
+            }
+
+            .cart-empty i {
+                font-size: 5rem;
+                color: #ddd;
+                margin-bottom: 20px;
+            }
+
+            .cart-empty p {
+                color: #888;
+                margin-bottom: 30px;
+            }
+
+            .cart-item {
+                display: flex;
+                border-bottom: 1px solid #eee;
+                padding: 20px 0;
+                position: relative;
+            }
+
+            .cart-item:last-child {
+                border-bottom: none;
+            }
+
+            .cart-item-image {
+                width: 120px;
+                height: 120px;
+                background-size: cover;
+                background-position: center;
+                border-radius: 8px;
+                margin-right: 20px;
+            }
+
+            .cart-item-details {
+                flex: 1;
+            }
+
+            .cart-item-title {
+                font-weight: 600;
+                font-size: 1.2rem;
+                margin-bottom: 5px;
+                color: var(--dark);
+            }
+
+            .cart-item-category {
+                color: var(--secondary);
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+
+            .price-qty-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .cart-item-price {
+                font-weight: 600;
+                font-size: 1.2rem;
+                color: var(--dark);
+            }
+
+            .cart-item-original-price {
+                color: #999;
+                text-decoration: line-through;
+                font-size: 0.9rem;
+                margin-left: 8px;
+            }
+
+            .quantity-controls {
+                display: flex;
+                align-items: center;
+            }
+
+            .qty-btn {
+                width: 34px;
+                height: 34px;
+                background-color: #f1f1f1;
+                border: none;
+                border-radius: 4px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .qty-btn:hover {
+                background-color: #e1e1e1;
+            }
+
+            .qty-input {
+                width: 50px;
+                height: 34px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                text-align: center;
+                margin: 0 10px;
+                font-size: 1rem;
+            }
+
+            .item-total {
+                font-weight: 600;
+                font-size: 1.2rem;
+                margin-left: auto;
+                color: var(--dark);
+            }
+
+            .remove-item {
+                position: absolute;
+                top: 20px;
+                right: 0;
+                background: none;
+                border: none;
+                color: #999;
+                cursor: pointer;
+                transition: color 0.2s;
+                font-size: 1.1rem;
+            }
+
+            .remove-item:hover {
+                color: var(--accent);
+            }
+
+            .cart-actions {
+                display: flex;
+                justify-content: space-between;
+                padding: 20px;
+                border-top: 1px solid #eee;
+                align-items: center;
+            }
+
+            .clear-cart,
+            .continue-shopping {
+                background: none;
+                border: none;
+                color: var(--secondary);
+                cursor: pointer;
+                font-size: 0.95rem;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                transition: color 0.2s;
+            }
+
+            .clear-cart:hover,
+            .continue-shopping:hover {
+                color: var(--accent);
+            }
+
+            .cart-summary {
+                background-color: #f9f9f9;
+                padding: 25px;
+                border-top: 1px solid #eee;
+            }
+
+            .summary-item {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 15px;
+            }
+
+            .summary-label {
+                color: #555;
+            }
+
+            .summary-value {
+                font-weight: 600;
+                color: var(--dark);
+            }
+
+            .summary-total {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: var(--dark);
+                border-top: 1px solid #ddd;
+                padding-top: 15px;
+                margin-top: 15px;
+            }
+
+            .checkout-button {
+                display: block;
+                width: 100%;
+                padding: 15px;
+                background-color: var(--success);
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            .checkout-button:hover {
+                background-color: #27ae60;
+            }
+
+            .payment-options {
+                display: flex;
+                gap: 10px;
+                margin-top: 20px;
+                justify-content: center;
+            }
+
+            .payment-option {
+                width: 50px;
+                height: 30px;
+                background-color: #fff;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+                font-weight: bold;
+                color: var(--primary);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+            .cart-summary-flex {
+                display: flex;
+                gap: 30px;
+            }
+
+            .cart-coupon {
+                flex: 1;
+                padding-right: 30px;
+                border-right: 1px solid #eee;
+            }
+
+            .cart-totals {
+                flex: 1;
+            }
+
+            .coupon-form {
+                display: flex;
+                margin-top: 15px;
+            }
+
+            .coupon-input {
+                flex: 1;
+                padding: 12px 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px 0 0 5px;
+                font-size: 1rem;
+            }
+
+            .apply-coupon {
+                padding: 12px 20px;
+                background-color: var(--secondary);
+                color: white;
+                border: none;
+                border-radius: 0 5px 5px 0;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+
+            .apply-coupon:hover {
+                background-color: #2980b9;
+            }
+
+            @media (max-width: 992px) {
+                .cart-content {
+                    flex-direction: column;
+                }
+
+                .cart-summary-flex {
+                    flex-direction: column;
+                    gap: 30px;
+                }
+
+                .cart-coupon {
+                    border-right: none;
+                    border-bottom: 1px solid #eee;
+                    padding-right: 0;
+                    padding-bottom: 30px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .price-qty-row {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 15px;
+                }
+
+                .item-total {
+                    margin-left: 0;
+                    margin-top: 10px;
+                }
+
+                .cart-actions {
+                    flex-direction: column;
+                    gap: 15px;
+                }
+
+                .cart-item-image {
+                    width: 80px;
+                    height: 80px;
+                }
+            }
+
+            .lds-dual-ring {
+                display: inline-block;
+                width: 80px;
+                height: 80px;
+            }
+            .lds-dual-ring:after {
+                content: " ";
+                display: block;
+                width: 64px;
+                height: 64px;
+                margin: 8px;
+                border-radius: 50%;
+                border: 6px solid var(--secondary);
+                border-color: var(--secondary) transparent var(--secondary)
+                    transparent;
+                animation: lds-dual-ring 1.2s linear infinite;
+            }
+            @keyframes lds-dual-ring {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .loading-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(255, 255, 255, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                flex-direction: column;
+                gap: 20px;
+                display: none;
+            }
+
+            .loader-text {
+                color: var(--primary);
+                font-weight: 600;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Announcement Bar -->
+        <div class="announcement-bar">
+            <p>🎉 Summer Sale! Up to 50% off on selected items. Shop now!</p>
+        </div>
+
+        <!-- Header -->
+        <header>
+            <div class="header-container">
+                <div class="logo">A.M <span>Shop</span></div>
+
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="index.html#shop">Shop</a></li>
+                        <li>
+                            <a href="index.html#collections">Collections</a>
+                        </li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-icons">
+                    <div class="header-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="header-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="header-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count cart-counter">0</span>
+                    </div>
+                </div>
+
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <section>
+                <h2 class="section-title">Shopping Cart</h2>
+
+                <div class="cart-page">
+                    <div class="cart-header">
+                        <h3 class="cart-title">Your Shopping Cart</h3>
+                        <span class="cart-counter cart-counter-main">0</span>
+                    </div>
+
+                    <div class="cart-content">
+                        <div id="cartItems" class="cart-items">
+                            <!-- Cart items will be loaded here dynamically -->
+                            <div class="cart-empty">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h3>Your cart is empty</h3>
+                                <p>
+                                    Looks like you haven't added any products to
+                                    your cart yet.
+                                </p>
+                                <a href="../index.html" class="btn"
+                                    >Continue Shopping</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="cart-actions">
+                            <a href="../index.html" class="continue-shopping">
+                                <i class="fas fa-arrow-left"></i> Continue
+                                Shopping
+                            </a>
+                            <button class="clear-cart">
+                                <i class="fas fa-trash"></i> Clear Cart
+                            </button>
+                        </div>
+
+                        <div class="cart-summary">
+                            <div class="cart-summary-flex">
+                                <div class="cart-coupon">
+                                    <h3>Discount Code</h3>
+                                    <p>
+                                        Enter your coupon code if you have one.
+                                    </p>
+                                    <form class="coupon-form">
+                                        <input
+                                            type="text"
+                                            class="coupon-input"
+                                            placeholder="Enter coupon code"
+                                        />
+                                        <button
+                                            type="submit"
+                                            class="apply-coupon"
+                                        >
+                                            Apply
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="cart-totals">
+                                    <h3>Cart Totals</h3>
+                                    <div class="summary-item">
+                                        <span class="summary-label"
+                                            >Subtotal:</span
+                                        >
+                                        <span
+                                            class="summary-value"
+                                            id="subtotal"
+                                            >$0.00</span
+                                        >
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label"
+                                            >Shipping:</span
+                                        >
+                                        <span
+                                            class="summary-value"
+                                            id="shipping"
+                                            >$0.00</span
+                                        >
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label"
+                                            >Discount:</span
+                                        >
+                                        <span
+                                            class="summary-value"
+                                            id="discount"
+                                            >$0.00</span
+                                        >
+                                    </div>
+                                    <div class="summary-item summary-total">
+                                        <span class="summary-label"
+                                            >Total:</span
+                                        >
+                                        <span class="summary-value" id="total"
+                                            >$0.00</span
+                                        >
+                                    </div>
+
+                                    <button class="checkout-button">
+                                        Proceed to Checkout
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+
+                                    <div class="payment-options">
+                                        <div class="payment-option">VISA</div>
+                                        <div class="payment-option">MC</div>
+                                        <div class="payment-option">AMEX</div>
+                                        <div class="payment-option">PAYP</div>
+                                        <div class="payment-option">APPLE</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-content">
+                    <!-- Column 1: About -->
+                    <div class="footer-column">
+                        <div class="footer-logo">A.M <span>Shop</span></div>
+                        <p class="footer-desc">
+                            Your one-stop destination for premium products with
+                            excellent customer service and fast shipping.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-icon">FB</a>
+                            <a href="#" class="social-icon">IG</a>
+                            <a href="#" class="social-icon">TW</a>
+                            <a href="#" class="social-icon">YT</a>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="index.html#shop">Shop</a></li>
+                            <li>
+                                <a href="index.html#collections">Categories</a>
+                            </li>
+                            <li><a href="#">New Arrivals</a></li>
+                            <li><a href="#">Best Sellers</a></li>
+                            <li><a href="#">Special Offers</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Customer Service -->
+                    <div class="footer-column">
+                        <h4>Customer Service</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">My Account</a></li>
+                            <li><a href="cart.html">Cart</a></li>
+                            <li><a href="#">Wishlist</a></li>
+                            <li><a href="#">Track Order</a></li>
+                            <li><a href="#">Returns & Exchanges</a></li>
+                            <li><a href="#">FAQs</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Contact Us -->
+                    <div class="footer-column">
+                        <h4>Contact Us</h4>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span
+                                >123 Shopping Ave, Retail District, 90210</span
+                            >
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span>support@amshop.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">⏰</span>
+                            <span>Mon - Fri: 9am - 6pm</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 5: Newsletter -->
+                    <div class="footer-column">
+                        <h4>Newsletter</h4>
+                        <p class="footer-desc">
+                            Subscribe to get special offers, free giveaways, and
+                            new arrivals notifications.
+                        </p>
+                        <form class="newsletter-form">
+                            <input
+                                type="email"
+                                class="newsletter-input"
+                                placeholder="Your email address"
+                                required
+                            />
+                            <button type="submit" class="newsletter-btn">
+                                →
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <div class="payment-icon">VISA</div>
+                    <div class="payment-icon">MC</div>
+                    <div class="payment-icon">AMEX</div>
+                    <div class="payment-icon">PAYP</div>
+                    <div class="payment-icon">APPLE</div>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+                    <p>
+                        &copy; 2025 A.M Shop. All Rights Reserved |
+                        <a href="#" style="color: inherit">Privacy Policy</a> |
+                        <a href="#" style="color: inherit">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="lds-dual-ring"></div>
+            <p class="loader-text">Processing your order...</p>
+        </div>
+
+        <script src="../cart.js"></script>
+    </body>
+</html>
